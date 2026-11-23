@@ -1,0 +1,15 @@
+{% if error %}
+  <div class="alert alert-danger inline-feedback mb-4" role="alert" aria-live="assertive">
+    <div class="fw-semibold">{{ error.category }} ({{ error.status }} · {{ error.code }})</div>
+    <div>{{ error.message }}</div>
+    {% if error.failed_function %}
+      <div class="inline-feedback__meta">Función origen: {{ error.failed_function }}</div>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if success_message %}
+  <div class="alert alert-success inline-feedback mb-4" role="status" aria-live="polite">
+    {{ success_message }}
+  </div>
+{% endif %}

@@ -1,0 +1,24 @@
+# Entornos virtuales y caché Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Almacenamiento persistente local (PDFs y bases de datos SQLite)
+storage/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Dependencias Node y CSS intermedio
+node_modules/
+static/css/app.css
+static/css/*.map
+
+# IDEs y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

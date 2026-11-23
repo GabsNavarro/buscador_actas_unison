@@ -1,0 +1,59 @@
+<aside class="source-panel p-4" aria-labelledby="titulo-fuentes">
+  <h2 id="titulo-fuentes" class="h6 fw-bold mb-3">Fuentes y Recopilación</h2>
+
+  <dl class="row small mb-3">
+    <dt class="col-7 text-muted">Actas indexadas:</dt>
+    <dd class="col-5 text-end fw-semibold mb-1">{{ stats.get('documentos_indexados', 0) }}</dd>
+    <dt class="col-7 text-muted">Fragmentos en índice:</dt>
+    <dd class="col-5 text-end fw-semibold mb-1">{{ stats.get('total_fragmentos', 0) }}</dd>
+    <dt class="col-7 text-muted">PDFs sin texto:</dt>
+    <dd class="col-5 text-end fw-semibold mb-0">{{ stats.get('documentos_sin_texto', 0) }}</dd>
+  </dl>
+
+  <form action="{{ url_for('pipeline.ejecutar_sincronizacion') }}" method="post" class="d-grid mb-4">
+    <button type="submit" class="btn btn-primary btn-sm">
+      Descargar nuevos PDFs e indexar
+    </button>
+  </form>
+
+  <hr>
+
+  <h3 class="h6 fw-bold mb-2">Agregar nueva URL</h3>
+  <form action="{{ url_for('pipeline.registrar_fuente') }}" method="post" novalidate class="mb-3">
+    <div class="mb-2">
+      <label for="input-nueva-url" class="form-label small mb-1">URL de página con actas</label>
+      <input
+        type="url"
+        id="input-nueva-url"
+        name="url"
+        class="form-control form-control-sm"
+        placeholder="https://..."
+        required
+      >
+    </div>
+    <div class="mb-2">
+      <label for="input-etiqueta" class="form-label small mb-1">Etiqueta (opcional)</label>
+      <input
+        type="text"
+        id="input-etiqueta"
+        name="etiqueta"
+        class="form-control form-control-sm"
+        placeholder="Ej. Consejo Divisional 2026"
+      >
+    </div>
+    <div class="d-grid">
+      <button type="submit" class="btn btn-outline-primary btn-sm">Guardar URL</button>
+    </div>
+  </form>
+
+  <h3 class="h6 fw-bold mb-2">URLs registradas ({{ sources|length }})</h3>
+  <ul class="source-list small">
+    {% for src in sources %}
+      <li class="source-list__item">
+        <div class="fw-semibold">{{ src.etiqueta }}</div>
+        <div class="text-muted text-truncate">{{ src.url }}</div>
+        <div class="text-muted">Documentos: {{ src.total_documentos }}</div>
+      </li>
+    {% endfor %}
+  </ul>
+</aside>

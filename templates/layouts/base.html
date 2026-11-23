@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Buscador e indexador de actas en PDF - Facultad Interdisciplinaria de Ingeniería UNISON">
+  <title>{% block title %}Buscador de Actas | FI - UNISON{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.min.css') }}">
+</head>
+<body>
+  <a href="#contenido-principal" class="visually-hidden-focusable">Saltar al contenido principal</a>
+
+  <header class="app-header py-3 mb-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h1 class="h4 mb-0">Buscador de Actas en PDF</h1>
+        <p class="small mb-0 opacity-75">Facultad Interdisciplinaria de Ingeniería · UNISON</p>
+      </div>
+      <nav aria-label="Navegación principal" class="d-flex align-items-center gap-2">
+        <a href="{{ url_for('search.index') }}" class="btn btn-sm btn-outline-light">Buscador</a>
+        <a href="{{ url_for('pipeline.estado_indice') }}" class="btn btn-sm btn-outline-light">Estado del Índice</a>
+        {% if app_env == 'testing' %}
+          <span class="badge bg-warning text-dark">ENTORNO PRUEBAS</span>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container pb-5">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-top py-3 mt-auto bg-white">
+    <div class="container d-flex flex-wrap justify-content-between small text-muted">
+      <span>Motor de similitud: Levenshtein (umbral mínimo {{ similarity_threshold_pct }}%)</span>
+      <span>Índice persistente local · SQLite</span>
+    </div>
+  </footer>
+</body>
+</html>

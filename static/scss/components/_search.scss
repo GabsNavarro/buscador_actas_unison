@@ -1,0 +1,28 @@
+.app-header {
+  background-color: $unison-navy;
+  color: #ffffff;
+  border-bottom: 3px solid $unison-gold;
+}
+
+.search-panel,
+.source-panel {
+  background-color: $card-bg;
+  border: 1px solid $border-subtle;
+  border-radius: $border-radius;
+}
+
+.source-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+
+  &__item {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid $border-subtle;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+}

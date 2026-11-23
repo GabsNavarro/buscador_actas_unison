@@ -1,0 +1,18 @@
+// Tokens institucionales con contraste accesible WCAG AA (>= 4.5:1)
+$unison-navy: #0b2545;
+$unison-blue: #134074;
+$unison-gold: #c98a00;
+$surface-bg: #f6f8fb;
+$card-bg: #ffffff;
+$border-subtle: #dce3ec;
+$text-primary: #16202a;
+$text-muted: #4a5568;
+$highlight-bg: #fff3bf;
+$highlight-text: #16202a;
+
+// Sobrescritura de variables Bootstrap antes de importar
+$primary: $unison-blue;
+$body-bg: $surface-bg;
+$body-color: $text-primary;
+$border-radius: 0.5rem;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

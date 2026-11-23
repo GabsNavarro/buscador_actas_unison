@@ -1,0 +1,83 @@
+{% extends "layouts/base.html" %}
+{% from "components/_macros.html" import empty_state %}
+
+{% block title %}Estado del Índice | FI - UNISON{% endblock %}
+
+{% block content %}
+  {% include "components/_alert_banner.html" %}
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="h5 mb-0">Inventario Persistente y Reporte de Extracción</h2>
+    <a href="{{ url_for('search.index') }}" class="btn btn-sm btn-outline-primary">Volver al buscador</a>
+  </div>
+
+  <section class="bg-white border rounded p-3 mb-4">
+    <h3 class="h6 fw-bold mb-3">PDFs sin texto extraíble ({{ stats.errores_extraccion|length }})</h3>
+    {% if stats.errores_extraccion %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Acta</th>
+              <th>Motivo reportado</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for err in stats.errores_extraccion %}
+              <tr>
+                <td>
+                  <a href="{{ err.url_origen }}" target="_blank" rel="noopener noreferrer">{{ err.titulo_enlace }}</a>
+                </td>
+                <td>{{ err.motivo }}</td>
+                <td class="small text-muted">{{ err.fecha_registro }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="small text-muted mb-0">Todos los documentos descargados contienen texto extraíble.</p>
+    {% endif %}
+  </section>
+
+  <section class="bg-white border rounded p-3">
+    <h3 class="h6 fw-bold mb-3">Documentos registrados en SQLite ({{ stats.documentos|length }})</h3>
+    {% if stats.documentos %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Nombre original (enlace)</th>
+              <th>Estado</th>
+              <th>Fragmentos</th>
+              <th>Enlace origen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for doc in stats.documentos %}
+              <tr>
+                <td>{{ doc.titulo_enlace }}</td>
+                <td>
+                  {% if doc.indexado %}
+                    <span class="badge bg-success">Indexado</span>
+                  {% elif doc.sin_texto %}
+                    <span class="badge bg-warning text-dark">Sin texto</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Pendiente</span>
+                  {% endif %}
+                </td>
+                <td>{{ doc.total_fragmentos }}</td>
+                <td>
+                  <a href="{{ doc.url_original }}" target="_blank" rel="noopener noreferrer">Ver PDF</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      {{ empty_state("Aún no hay documentos descargados", "Ejecuta la sincronización desde la pantalla principal para descargar las actas.") }}
+    {% endif %}
+  </section>
+{% endblock %}

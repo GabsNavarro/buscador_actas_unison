@@ -1,0 +1,17 @@
+{
+  "name": "buscador-actas-unison",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass:compile": "sass static/scss/main.scss static/css/app.css --load-path=node_modules --no-source-map",
+    "css:purge": "purgecss --config purgecss.config.js --output static/css/",
+    "css:minify": "sass static/css/app.css static/css/app.min.css --style=compressed --no-source-map",
+    "build:dev": "sass static/scss/main.scss static/css/app.min.css --load-path=node_modules --source-map",
+    "build:prod": "npm run sass:compile && npm run css:purge && npm run css:minify"
+  },
+  "devDependencies": {
+    "bootstrap": "^5.3.3",
+    "purgecss": "^9.1.0",
+    "sass": "^1.80.6"
+  }
+}

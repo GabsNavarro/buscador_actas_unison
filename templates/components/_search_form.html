@@ -1,0 +1,26 @@
+<section class="search-panel p-4 mb-4" aria-labelledby="titulo-busqueda">
+  <h2 id="titulo-busqueda" class="h5 mb-3">Consultar actas indexadas</h2>
+  <form action="{{ url_for('search.buscar') }}" method="get" role="search" novalidate>
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-9">
+        <label for="campo-consulta" class="form-label small fw-semibold">
+          Palabras clave, acuerdos o temas (tolera diferencias de escritura)
+        </label>
+        <input
+          type="search"
+          id="campo-consulta"
+          name="q"
+          class="form-control"
+          value="{{ query }}"
+          maxlength="150"
+          placeholder="Ej. aprobacion presupuesto, comision dictaminadora, laboratorio..."
+          autocomplete="off"
+          required
+        >
+      </div>
+      <div class="col-12 col-md-3 d-grid">
+        <button type="submit" class="btn btn-primary">Buscar en actas</button>
+      </div>
+    </div>
+  </form>
+</section>

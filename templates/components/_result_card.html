@@ -1,0 +1,24 @@
+{% from "components/_macros.html" import similarity_badge %}
+
+<article class="result-card p-3 mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+    <h3 class="result-card__title mb-0">
+      {{ item.titulo_enlace }}
+    </h3>
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-secondary">Pág. {{ item.numero_pagina }}</span>
+      {{ similarity_badge(item.porcentaje) }}
+    </div>
+  </div>
+
+  <p class="result-card__snippet mb-2">
+    {{ item.snippet_html }}
+  </p>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center small">
+    <a href="{{ item.url_original }}" target="_blank" rel="noopener noreferrer" class="fw-semibold">
+      Abrir PDF original publicado
+    </a>
+    <span class="text-muted text-truncate" style="max-width: 420px;">{{ item.url_original }}</span>
+  </div>
+</article>

@@ -1,0 +1,38 @@
+.result-card {
+  background-color: $card-bg;
+  border: 1px solid $border-subtle;
+  border-radius: $border-radius;
+  transition: border-color 0.15s ease-in-out;
+
+  &:hover,
+  &:focus-within {
+    border-color: $unison-blue;
+  }
+
+  &__title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: $unison-navy;
+  }
+
+  &__snippet {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: $text-primary;
+
+    mark {
+      background-color: $highlight-bg;
+      color: $highlight-text;
+      padding: 0.1em 0.3em;
+      border-radius: 0.2rem;
+      font-weight: 600;
+    }
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid $unison-gold;
+  outline-offset: 2px;
+}

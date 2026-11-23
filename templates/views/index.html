@@ -1,0 +1,41 @@
+{% extends "layouts/base.html" %}
+{% from "components/_macros.html" import empty_state %}
+
+{% block content %}
+  {% include "components/_alert_banner.html" %}
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-8">
+      {% include "components/_search_form.html" %}
+
+      {% if searched %}
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 mb-0">
+            Resultados para «{{ query }}» ({{ results|length }})
+          </h2>
+          <span class="small text-muted">Ordenados de mayor a menor similitud</span>
+        </div>
+
+        {% if results %}
+          {% for item in results %}
+            {% include "components/_result_card.html" %}
+          {% endfor %}
+        {% else %}
+          {{ empty_state(
+            "No se encontraron coincidencias relevantes",
+            "Ningún fragmento superó el umbral mínimo de similitud. Intenta con otros términos o verifica que las actas estén indexadas."
+          ) }}
+        {% endif %}
+      {% else %}
+        {{ empty_state(
+          "Listo para buscar en el índice local",
+          "Escribe una consulta arriba para buscar dentro de las actas descargadas sin volver a ejecutar el web scraping."
+        ) }}
+      {% endif %}
+    </div>
+
+    <div class="col-12 col-lg-4">
+      {% include "components/_source_panel.html" %}
+    </div>
+  </div>
+{% endblock %}

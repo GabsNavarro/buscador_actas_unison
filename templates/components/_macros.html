@@ -1,0 +1,18 @@
+{# Helpers de interfaz Jinja2 para evitar redundancia en vistas y tarjetas #}
+
+{% macro similarity_badge(percentage) %}
+  {% if percentage >= 85 %}
+    <span class="badge bg-success" aria-label="Similitud alta del {{ percentage }} por ciento">{{ percentage }}% coincidencia</span>
+  {% elif percentage >= 72 %}
+    <span class="badge bg-primary" aria-label="Similitud media del {{ percentage }} por ciento">{{ percentage }}% coincidencia</span>
+  {% else %}
+    <span class="badge bg-warning text-dark" aria-label="Similitud aproximada del {{ percentage }} por ciento">{{ percentage }}% aproximado</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro empty_state(title, description) %}
+  <section class="p-4 text-center bg-white border rounded" role="status" aria-live="polite">
+    <h2 class="h5 mb-2">{{ title }}</h2>
+    <p class="text-muted mb-0">{{ description }}</p>
+  </section>
+{% endmacro %}

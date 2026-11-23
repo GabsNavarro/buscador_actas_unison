@@ -1,0 +1,28 @@
+// 1. Variables propias
+@import "variables";
+
+// 2. Núcleo obligatorio de Bootstrap 5
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// 3. Únicamente los componentes de Bootstrap que exige el diseño
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/utilities/api";
+
+// 4. Componentes propios modulares
+@import "components/alerts";
+@import "components/search";
+@import "components/results";
