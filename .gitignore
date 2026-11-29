@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+actas_prod.db
+actas_prod.db-wal
+actas_prod.db-shm
+data/pdfs/*.pdf
+node_modules/
+.sass-cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

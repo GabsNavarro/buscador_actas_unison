@@ -1,0 +1,14 @@
+{
+  "name": "buscador-actas-unison",
+  "version": "2.4.0",
+  "description": "Frontend assets build pipeline for Buscador de Actas UNISON",
+  "scripts": {
+    "sass": "sass static/scss/main.scss static/css/main.css --style=expanded",
+    "purge": "purgecss --css static/css/main.css --content 'templates/**/*.html' 'static/js/**/*.js' --output static/css/main.min.css",
+    "build:css": "sass static/scss/main.scss static/css/main.min.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "purgecss": "^6.0.0",
+    "sass": "^1.81.0"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Buscador de Actas | Facultad Interdisciplinaria de Ingeniería — UNISON{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.min.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="logo-slot" aria-label="Logotipo Institucional Universidad de Sonora">
+          {% if has_custom_logo %}
+            <img src="{{ url_for('static', filename='img/logo_unison.png') }}" alt="Escudo Universidad de Sonora" class="logo-img" />
+          {% else %}
+            <svg class="logo-placeholder-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema UNISON">
+              <circle cx="32" cy="32" r="29" stroke="#F2A900" stroke-width="2.5" fill="#002855"/>
+              <path d="M20 21V36C20 42.6274 25.3726 48 32 48C38.6274 48 44 42.6274 44 36V21" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="32" cy="23" r="4" fill="#F2A900"/>
+            </svg>
+          {% endif %}
+        </div>
+        <div class="brand-text">
+          <span class="institution-kicker">Universidad de Sonora</span>
+          <h1 class="site-title">Buscador de Actas Académicas</h1>
+          <p class="site-subtitle">H. Consejo Divisional de Ingeniería · Motor v2.4</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="ocr-pill {{ 'ocr-ready' if ocr_available else 'ocr-warn' }}" title="Estado del motor Tesseract OCR">
+          <span class="status-dot"></span>
+          {{ 'OCR Tesseract Activo' if ocr_available else 'Solo Texto Nativo' }}
+        </span>
+        <span class="auto-sync-pill" id="autoSyncBadge" title="Sincronización automática restringida al año vigente">
+          <span class="pulse-dot"></span>
+          <span id="autoSyncText">Monitoreo Automático · Año {{ current_year }}</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Facultad Interdisciplinaria de Ingeniería · Universidad de Sonora (UNISON)</span>
+      <span>Fuente oficial: <a href="{{ official_source_url }}" target="_blank" rel="noopener noreferrer" class="footer-link">Historial de Acuerdos H. Consejo Divisional</a></span>
+    </div>
+  </footer>
+
+  <script>
+    window.APP_CONFIG = {
+      maxQueryLength: {{ max_query_length }},
+      currentYear: {{ current_year }},
+      searchEndpoint: "{{ url_for('api_search') }}",
+      syncStatusEndpoint: "{{ url_for('api_sync_status') }}",
+      actasEndpoint: "{{ url_for('api_actas') }}"
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

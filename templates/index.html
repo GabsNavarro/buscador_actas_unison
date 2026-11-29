@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <div id="syncBanner" class="inline-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Métricas generales -->
+  <section class="stats-grid" aria-label="Resumen del repositorio indexado">
+    <article class="stat-card">
+      <span class="stat-label">Actas Indexadas</span>
+      <strong class="stat-value" id="statActas">{{ stats.total_actas }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Páginas Analizadas</span>
+      <strong class="stat-value" id="statPages">{{ stats.total_pages }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Año Activo / Extracción</span>
+      <strong class="stat-value stat-breakdown" id="statModes">
+        <span class="badge badge-year">Año {{ stats.active_year }}</span>
+        <span class="badge badge-native">{{ stats.native_count }} Nativo</span>
+        <span class="badge badge-hybrid">{{ stats.hybrid_count }} Híbrido</span>
+        <span class="badge badge-ocr">{{ stats.ocr_count }} OCR</span>
+      </strong>
+    </article>
+  </section>
+
+  <!-- Navegación entre vistas principales -->
+  <nav class="workspace-tabs" aria-label="Secciones del sistema">
+    <button type="button" class="tab-btn active" data-tab="panel-search">
+      Buscador en Actas
+    </button>
+    <button type="button" class="tab-btn" data-tab="panel-index">
+      Índice de Documentos Analizados
+      <span class="tab-count" id="tabCountActas">{{ actas|length }}</span>
+    </button>
+  </nav>
+
+  <!-- VISTA 1: BUSCADOR DIFUSO -->
+  <div id="panel-search" class="tab-panel active">
+    <section class="search-panel">
+      <form id="searchForm" novalidate>
+        <div class="search-field-group">
+          <label for="queryInput" class="field-label">
+            Consulta en actas (acuerdos, nombres, comisiones, materias o fragmentos largos)
+          </label>
+          <div class="input-wrapper">
+            <textarea
+              id="queryInput"
+              name="q"
+              rows="2"
+              maxlength="{{ max_query_length }}"
+              placeholder="Ejemplo: aprobación de plan de estudios ingeniería en sistemas o nombre del docente..."
+              aria-describedby="queryError queryCounter"
+            ></textarea>
+            <button type="submit" id="btnSearch" class="btn btn-primary">Buscar</button>
+          </div>
+          <div class="field-meta">
+            <span id="queryError" class="field-error" role="alert"></span>
+            <span id="queryCounter" class="char-counter">0 / {{ max_query_length }}</span>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-item">
+            <label for="yearFilter">Año del acta</label>
+            <select id="yearFilter" name="year">
+              <option value="">Todos los años ({{ years|length }})</option>
+              {% for y in years %}
+                <option value="{{ y }}">{{ y }} ({{ stats.years_breakdown.get(y, 0) }})</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="modeFilter">Método de extracción</label>
+            <select id="modeFilter" name="mode">
+              <option value="all">Todos los métodos</option>
+              <option value="native">Texto Nativo</option>
+              <option value="hybrid">Híbrido (Nativo + OCR)</option>
+              <option value="ocr">OCR (Escaneado)</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="limitFilter">Resultados por vista</label>
+            <select id="limitFilter" name="limit">
+              <option value="15" selected>15 coincidencias</option>
+              <option value="30">30 coincidencias</option>
+              <option value="50">50 coincidencias</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section" aria-live="polite">
+      <div id="resultsHeader" class="results-header hidden">
+        <span id="resultsSummary"></span>
+        <span id="resultsTiming" class="timing-chip"></span>
+      </div>
+
+      <div id="resultsContainer" class="results-list">
+        {% if stats.total_actas == 0 %}
+          <div class="empty-state">
+            <h2>Sincronizando repositorio institucional en segundo plano...</h2>
+            <p>
+              El sistema está recopilando automáticamente todos los años del historial del H. Consejo Divisional de Ingeniería (2000–2023) y monitoreando el año vigente (<strong>{{ current_year }}</strong>). Los documentos aparecerán aquí automáticamente en unos momentos.
+            </p>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <h2>Listo para buscar en {{ stats.total_actas }} actas ({{ stats.total_pages }} páginas)</h2>
+            <p>
+              Escribe cualquier término o párrafo de hasta {{ max_query_length }} caracteres. Cada resultado abrirá el PDF directamente en la página exacta mediante <code>#page=N</code>.
+            </p>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <!-- VISTA 2: ÍNDICE DE DOCUMENTOS ANALIZADOS -->
+  <div id="panel-index" class="tab-panel hidden">
+    <section class="panel-card">
+      <div class="panel-header-row">
+        <div>
+          <h2 class="panel-title">Documentos Analizados e Indexados</h2>
+          <p class="panel-desc">Catálogo de actas clasificadas automáticamente por año de creación. Puedes abrir cualquier PDF en tu navegador o eliminarlo del sistema (base de datos y archivo PDF local).</p>
+        </div>
+        <div class="index-filter-box">
+          <input
+            type="text"
+            id="docIndexSearch"
+            placeholder="Filtrar por título, archivo o año..."
+            aria-label="Filtrar documentos analizados"
+          />
+        </div>
+      </div>
+
+      <div id="docIndexContainer" class="doc-list">
+        {% if actas|length == 0 %}
+          <div class="empty-state">
+            <h2>Recopilando actas automáticamente...</h2>
+            <p>El índice se actualizará automáticamente en cuanto finalice la descarga e indexado inicial.</p>
+          </div>
+        {% else %}
+          {% for doc in actas %}
+            <article class="doc-item" data-search="{{ (doc.title ~ ' ' ~ doc.filename ~ ' ' ~ (doc.year or '') ~ ' ' ~ doc.session_type)|lower }}">
+              <div class="doc-item-main">
+                <div class="doc-item-title-row">
+                  <h3 class="doc-item-title">
+                    <a href="{{ doc.pdf_url }}" target="_blank" rel="noopener noreferrer">{{ doc.title }}</a>
+                  </h3>
+                  {% if doc.year %}
+                    <span class="badge badge-year">Año {{ doc.year }}</span>
+                  {% endif %}
+                  {% if doc.extraction_mode == 'ocr' %}
+                    <span class="badge badge-ocr">OCR</span>
+                  {% elif doc.extraction_mode == 'hybrid' %}
+                    <span class="badge badge-hybrid">Híbrido</span>
+                  {% else %}
+                    <span class="badge badge-native">Texto Nativo</span>
+                  {% endif %}
+                </div>
+                <div class="doc-item-meta">
+                  <span>{{ 'Año ' ~ doc.year if doc.year else 'Año no especificado' }}</span>
+                  <span>· {{ doc.session_type }}</span>
+                  <span>· <strong>{{ doc.total_pages }}</strong> página(s)</span>
+                  <span>· Archivo: <code>{{ doc.filename }}</code></span>
+                </div>
+              </div>
+              <div class="doc-item-actions">
+                <a class="page-link-btn" href="{{ doc.pdf_url }}" target="_blank" rel="noopener noreferrer">
+                  Abrir PDF
+                </a>
+                <button type="button" class="btn btn-danger-outline btn-delete-acta" data-id="{{ doc.id }}">
+                  Eliminar
+                </button>
+              </div>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
